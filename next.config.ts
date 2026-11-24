@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+      // Import content.yaml as text so `next dev` watches it and refreshes
+      // the page when it changes (reading it with fs wasn't watched).
+      "*.yaml": {
+        type: "raw",
+      },
     },
   },
 };

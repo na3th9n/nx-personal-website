@@ -129,6 +129,14 @@ Judgment calls made while building from the v5 plan and the mockup.
 - Nav order is now About, Projects, Experience (Projects moved above
   Experience).
 
+## Live reload for content.yaml
+
+- `content.yaml` used to be read with `fs.readFileSync`, which `next dev`
+  doesn't watch, so edits needed a dev-server restart. It's now imported
+  as text through a Turbopack rule (`"*.yaml": { type: "raw" }` in
+  `next.config.ts`), which puts it in the module graph, so saving it
+  refreshes the page.
+
 ## Theme and sidebar
 
 - The theme toggle's icon, text and screen-reader label switch with CSS

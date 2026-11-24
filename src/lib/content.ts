@@ -1,9 +1,12 @@
-// Loads content.yaml once, at build time (module scope), validates it and
-// exposes typed data to the pages. Nothing here ships to the browser.
+// Loads content.yaml at build time, validates it and exposes typed data to
+// the pages. It's imported as text (see next.config.ts) rather than read
+// with fs, so `next dev` reloads when it changes. Nothing here ships to the
+// browser.
 import fs from "node:fs";
 import path from "node:path";
 import { LineCounter, parseDocument, isNode, type Document } from "yaml";
 import { contentSchema, type Content } from "./schema";
+import source from "../../content.yaml";
 
 const FILE = "content.yaml";
 const ROOT = process.cwd();
@@ -43,13 +46,7 @@ function fail(lines: string[]): never {
 }
 
 function load(): Content {
-  const file = path.join(ROOT, FILE);
-  let src: string;
-  try {
-    src = fs.readFileSync(file, "utf8");
-  } catch {
-    fail([`could not find ${FILE} at the project root`]);
-  }
+  const src = source;
 
   const lc = new LineCounter();
   const doc = parseDocument(src, { lineCounter: lc, prettyErrors: true });
