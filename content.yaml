@@ -94,29 +94,29 @@ experience:
     title: Software Engineer Intern
     company: StackAdapt
     company_url: https://www.stackadapt.com
-    summary: Built ad campaign forecasting dashboards in React and the Rails pipeline that feeds them through GraphQL.
-    stack: [TypeScript, Ruby, React, Redux, Ruby on Rails, GraphQL]
+    summary: Built an account-based marketing (ABM) forecast dashboard in React and the Rails backend behind it, driving a **30% increase** in ABM targeting usage in new forecasts.
+    stack: [TypeScript, Ruby, React, Redux, Ruby on Rails, GraphQL, MySQL, Playwright]
 
   - dates: May – Aug 2025
     title: Software Engineer Intern
     company: StackAdapt
     company_url: https://www.stackadapt.com
-    summary: Built role-based access control for sharing campaigns and an interactive campaign metrics visualization tool.
-    stack: [TypeScript, Ruby, React, Redux, Ruby on Rails, GraphQL]
+    summary: Built role-based access control for shared forecasts end to end, and a view showing advertisers how much further their ads would reach with a higher budget.
+    stack: [TypeScript, Ruby, React, Redux, Ruby on Rails, GraphQL, amCharts]
 
   - dates: Sep – Dec 2024
     title: Frontend Developer Intern
     company: HVE Healthcare Assessments
     company_url: https://hvehealth.com
-    summary: Built a Svelte email client that brings every employee's inbox into the company's internal CRM.
-    stack: [TypeScript, SQL, Svelte, PostgreSQL]
+    summary: Built a Svelte email component that gathers claim emails into one history per case, and migrated 20+ company automations from Microsoft 365 to Google Workspace.
+    stack: [TypeScript, Svelte, Google Apps Script]
 
   - dates: Jan – Apr 2024
     title: Software Engineer Intern
     company: Magna International
     company_url: https://www.magna.com
-    summary: Designed a SQL Server database for 10,000+ engineers and the Python pipeline that populates it.
-    stack: [Python, SQL, MS SQL Server]
+    summary: Designed a SQL Server database fed by a pipeline that parses supplier PDF datasheets, and built a materials lookup tool for Magna's 10,000+ engineers.
+    stack: [Python, SQL, MS SQL Server, Node.js, Express.js, React, TypeScript, Power Automate]
 
   - dates: Sep – Dec 2022
     title: Full-stack Developer Intern
@@ -129,8 +129,8 @@ experience:
     title: Software Engineer Intern
     company: Electrovaya
     company_url: https://electrovaya.com
-    summary: Wrote a Python tool that pulls diagnostics from forklift batteries, cutting on-site service costs by 96.7% per incident.
-    stack: [Python]
+    summary: Built a MicroPython tool that runs diagnostics on forklift batteries over CAN bus and pushes firmware updates, cutting on-site service costs by 96.7%.
+    stack: [MicroPython, Pyboard, CAN bus]
 
 # ------------------------------------------------------------
 #  PROJECTS PAGE (newest first)
@@ -149,6 +149,7 @@ projects:
         Expo,
         Supabase,
         SQLite,
+        BLE,
         C++,
         ESP32,
         Python,
@@ -201,6 +202,15 @@ pill_colors:
   C++: pink
   ESP32: red
   MATLAB: orange
+  MySQL: blue
+  Playwright: green
+  amCharts: orange
+  Google Apps Script: yellow
+  Power Automate: blue
+  MicroPython: teal
+  Pyboard: gray
+  CAN bus: red
+  BLE: sky
 
 # ------------------------------------------------------------
 #  LABELS (rarely changed)
