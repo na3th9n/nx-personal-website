@@ -140,6 +140,29 @@ experience:
 # ------------------------------------------------------------
 projects:
   - year: 2026
+    title: Fathom
+    summary: A pirate sea-chart game for learning the map. Find oceans, lakes, rivers, Japanese prefectures and Chinese provinces, with hints in Learn mode or three lives in Master mode.
+    stack: [JavaScript, TypeScript, MapLibre GL, Vite]
+    live: https://fathom-seven-pi.vercel.app
+    live_label: Play
+    source: https://github.com/na3th9n/fathom
+
+  - year: 2026
+    title: Job Hunt Copilot
+    summary: A web app for new-grad software job seekers that keeps job leads and applications in one place. Being built to score leads and draft outreach using your own AI. It drafts, you send.
+    stack: [TypeScript, Next.js, React, Supabase, PostgreSQL, Drizzle]
+    status: in progress
+    source: https://github.com/na3th9n/job-hunt-copilot
+
+  - year: 2026
+    title: Diffviz
+    summary: Graphs the files your coding agent changes in a TypeScript project, live from git, and labels the graph with the agent's own description of the work.
+    stack: [TypeScript, React, Node.js, Express.js]
+    live: https://diffviz.vercel.app/demo/
+    live_label: Demo
+    source: https://github.com/na3th9n/diffviz
+
+  - year: 2026
     title: EVA
     summary: A wearable suit that tracks muscle activation and movement during lifting, with a React Native app that gives real-time form feedback. Software lead.
     stack:
@@ -158,12 +181,6 @@ projects:
     live: https://successful-radiator-9f3.notion.site/EVA-A-Wearable-Gym-Form-Correction-System-183c6cb96df983a9981b8121bda48eda
     live_label: Write-up # optional: changes the link text (default "Live")
     source: https://github.com/na3th9n/eva
-
-  - year: 2026
-    title: "IRIS: AI Code Diff Visualizer"
-    summary: A tool that turns your agent generated code into a visual graph. Version 1.0.0
-    stack: [React, TypeScript, Node.js, Express.js]
-    source: https://diffviz.vercel.app/
 
   - year: 2026
     title: Workout Tracker
@@ -211,6 +228,10 @@ pill_colors:
   Pyboard: gray
   CAN bus: red
   BLE: sky
+  Next.js: gray
+  Vite: purple
+  MapLibre GL: teal
+  Drizzle: lime
 
 # ------------------------------------------------------------
 #  LABELS (rarely changed)
