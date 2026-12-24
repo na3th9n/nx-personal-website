@@ -32,25 +32,53 @@
           "type": "string",
           "minLength": 1
         },
-        "links": {
+        "goodreads": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "link_groups": {
           "anyOf": [
             {
               "type": "array",
               "items": {
                 "type": "object",
                 "properties": {
-                  "label": {
+                  "heading": {
                     "type": "string",
                     "minLength": 1
                   },
-                  "url": {
-                    "type": "string",
-                    "minLength": 1
+                  "links": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "url": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "url"
+                      ]
+                    }
                   }
                 },
                 "required": [
-                  "label",
-                  "url"
+                  "heading",
+                  "links"
                 ]
               }
             },
@@ -270,6 +298,55 @@
         }
       ]
     },
+    "substack_profile": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "writing": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "substack": {
+                "type": "string",
+                "pattern": "^https:\\/\\/[^/\\s]+(?:\\/[^\\s?#]*)?\\/p\\/([a-z0-9-]+)\\/?$"
+              }
+            },
+            "required": [
+              "date",
+              "title",
+              "description",
+              "substack"
+            ]
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "pill_colors": {
       "anyOf": [
         {
@@ -315,11 +392,23 @@
           "type": "string",
           "minLength": 1
         },
+        "nav_writing": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nav_books": {
+          "type": "string",
+          "minLength": 1
+        },
         "experience_heading": {
           "type": "string",
           "minLength": 1
         },
         "projects_heading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "writing_heading": {
           "type": "string",
           "minLength": 1
         },
@@ -335,11 +424,15 @@
           "type": "string",
           "minLength": 1
         },
-        "theme_dark": {
+        "substack_link": {
           "type": "string",
           "minLength": 1
         },
-        "theme_light": {
+        "substack_profile_link": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reading_time": {
           "type": "string",
           "minLength": 1
         },
@@ -367,14 +460,6 @@
           "type": "string",
           "minLength": 1
         },
-        "switch_to_dark": {
-          "type": "string",
-          "minLength": 1
-        },
-        "switch_to_light": {
-          "type": "string",
-          "minLength": 1
-        },
         "photos": {
           "type": "string",
           "minLength": 1
@@ -396,161 +481,27 @@
         "nav_about",
         "nav_experience",
         "nav_projects",
+        "nav_writing",
+        "nav_books",
         "experience_heading",
         "projects_heading",
+        "writing_heading",
         "email_prefix",
         "live_link",
         "source_link",
-        "theme_dark",
-        "theme_light",
+        "substack_link",
+        "substack_profile_link",
+        "reading_time",
         "not_found_title",
         "not_found_link",
         "skip_to_content",
         "main_nav",
         "collapse_sidebar",
         "expand_sidebar",
-        "switch_to_dark",
-        "switch_to_light",
         "photos",
         "previous_photo",
         "next_photo",
         "photo_position"
-      ]
-    },
-    "cursor_trail": {
-      "type": "object",
-      "properties": {
-        "enabled": {
-          "type": "boolean"
-        },
-        "pixel_size": {
-          "type": "integer",
-          "minimum": 2,
-          "maximum": 64
-        },
-        "fade_ms": {
-          "type": "integer",
-          "minimum": 50,
-          "maximum": 5000
-        },
-        "spacing": {
-          "default": 1,
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 20
-        },
-        "max_pixels": {
-          "default": 60,
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 200
-        },
-        "click_explosion": {
-          "type": "boolean"
-        },
-        "explosion_pixels": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 100
-        },
-        "colors_light": {
-          "minItems": 1,
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^#[0-9a-fA-F]{3,8}$"
-          }
-        },
-        "colors_dark": {
-          "minItems": 1,
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^#[0-9a-fA-F]{3,8}$"
-          }
-        }
-      },
-      "required": [
-        "enabled",
-        "pixel_size",
-        "fade_ms",
-        "click_explosion",
-        "explosion_pixels",
-        "colors_light",
-        "colors_dark"
-      ]
-    },
-    "name_fonts": {
-      "type": "object",
-      "properties": {
-        "enabled": {
-          "type": "boolean"
-        },
-        "hold_seconds": {
-          "type": "number",
-          "minimum": 0
-        },
-        "type_ms": {
-          "type": "integer",
-          "minimum": 10,
-          "maximum": 9007199254740991
-        },
-        "delete_ms": {
-          "type": "integer",
-          "minimum": 10,
-          "maximum": 9007199254740991
-        },
-        "cursor": {
-          "type": "string",
-          "enum": [
-            "block",
-            "bar"
-          ]
-        },
-        "size": {
-          "type": "number",
-          "minimum": 16,
-          "maximum": 200
-        },
-        "fonts": {
-          "minItems": 1,
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "font": {
-                "type": "string",
-                "minLength": 1
-              },
-              "weight": {
-                "default": 400,
-                "type": "integer",
-                "minimum": 100,
-                "maximum": 900
-              },
-              "italic": {
-                "default": false,
-                "type": "boolean"
-              },
-              "tracking": {
-                "default": 0,
-                "type": "number"
-              }
-            },
-            "required": [
-              "font"
-            ]
-          }
-        }
-      },
-      "required": [
-        "enabled",
-        "hold_seconds",
-        "type_ms",
-        "delete_ms",
-        "cursor",
-        "size",
-        "fonts"
       ]
     }
   },
@@ -558,8 +509,6 @@
     "site",
     "sidebar",
     "email",
-    "labels",
-    "cursor_trail",
-    "name_fonts"
+    "labels"
   ]
 }

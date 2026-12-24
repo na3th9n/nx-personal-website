@@ -2,8 +2,8 @@
 
 Live: https://nx-personal-website-owhj.vercel.app/
 
-Three pages (About, Projects, Experience), light/dark mode, a collapsible sidebar and a
-photo slideshow. Built with Next.js and deployed on Vercel; every push to
+Four pages (About, Projects, Experience, Writing), one warm paper theme, a collapsible sidebar and
+a photo slideshow. Built with Next.js and deployed on Vercel; every push to
 `main` redeploys automatically.
 
 ---
@@ -11,8 +11,8 @@ photo slideshow. Built with Next.js and deployed on Vercel; every push to
 ## How to edit your site
 
 **Everything you see on the site — every word, photo, job, project and link —
-lives in one file: [`content.yaml`](./content.yaml).** You never need to open
-any other file.
+lives in one file: [`content.yaml`](./content.yaml).** The one exception is the
+full text of your articles, which is in [`writing/`](./writing/README.md).
 
 ### Edit from anywhere (no terminal)
 
@@ -48,6 +48,8 @@ any other file.
   same name as the current one (`nathan-xie-resume.pdf`) so it replaces it. If
   you use a different name, update the Résumé `url:` in `content.yaml` to match
   and delete the old PDF.
+- **Add an article:** give Claude Code the Substack link. To do it by hand, see
+  [`docs/ARTICLES.md`](./docs/ARTICLES.md).
 - **Bold and links:** write `**bold**` or `[link text](https://example.com)` in
   any text.
 

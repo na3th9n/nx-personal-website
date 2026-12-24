@@ -1,11 +1,20 @@
 import type { ReactNode } from "react";
 
 // One dated row with a rule above it (Experience, Education, Projects).
-export function Row({ when, children }: { when: string; children: ReactNode }) {
+export function Row({
+  when,
+  aside,
+  children,
+}: {
+  when: string;
+  aside?: string; // shown at the far right
+  children: ReactNode;
+}) {
   return (
     <li className="row">
       <span className="row-when">{when}</span>
       <div className="row-what">{children}</div>
+      {aside && <span className="row-aside">{aside}</span>}
     </li>
   );
 }

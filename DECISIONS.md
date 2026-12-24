@@ -194,3 +194,19 @@ Checked with Playwright against `npm run build && npm start`:
   prev/next. The `[` shortcut toggles the sidebar.
 - Reduced motion: static name, no caret blink, no auto-advance.
 - `/nope` returns a 404 with the "Not found" page.
+
+## Writing page
+
+- Substack is the source of truth. Each article page sets its canonical URL to
+  the Substack post.
+- Article details live in `content.yaml`; the text is one Markdown file per
+  post in `writing/`, rendered at build time with `react-markdown` +
+  `remark-gfm` (no browser JavaScript, raw HTML ignored).
+- The page address comes from the Substack link, so there is no extra field.
+
+## Lean redesign
+
+- One warm beige theme; no dark mode or toggle.
+- Removed the cursor pixels, the typing name and font cycling, photo
+  auto-advance and all transitions. Earlier notes about them no longer apply.
+- The photo slideshow keeps its auto-advance and crossfade (Nathan asked for them back).

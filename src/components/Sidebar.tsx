@@ -2,23 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { externalProps } from "@/lib/inline";
 import { PanelIcon } from "./icons";
+import { LinkGroups, type LinkGroup } from "./LinkGroups";
 import { NavLink } from "./NavLink";
-import { ThemeToggle } from "./ThemeToggle";
 
 type Props = {
   monogram: string;
   nav: { href: string; label: string }[];
-  links: { label: string; url: string }[];
+  linkGroups: LinkGroup[];
   labels: {
     mainNav: string;
     collapse: string;
     expand: string;
-    dark: string;
-    light: string;
-    toDark: string;
-    toLight: string;
   };
 };
 
@@ -37,7 +32,6 @@ const getServerSnapshot = () => false;
 
 function setCollapsed(collapsed: boolean) {
   const html = document.documentElement;
-  html.classList.add("sb-anim");
   if (collapsed) html.dataset.sidebar = "collapsed";
   else delete html.dataset.sidebar;
   try {
@@ -53,7 +47,7 @@ function isTyping(el: EventTarget | null) {
   return el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
 }
 
-export function Sidebar({ monogram, nav, links, labels }: Props) {
+export function Sidebar({ monogram, nav, linkGroups, labels }: Props) {
   const collapsed = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const collapseRef = useRef<HTMLButtonElement>(null);
   const expandRef = useRef<HTMLButtonElement>(null);
@@ -73,13 +67,6 @@ export function Sidebar({ monogram, nav, links, labels }: Props) {
   const toggleFromButton = (next: boolean) => {
     setCollapsed(next);
     requestAnimationFrame(() => (next ? expandRef : collapseRef).current?.focus());
-  };
-
-  const themeLabels = {
-    dark: labels.dark,
-    light: labels.light,
-    toDark: labels.toDark,
-    toLight: labels.toLight,
   };
 
   return (
@@ -112,16 +99,11 @@ export function Sidebar({ monogram, nav, links, labels }: Props) {
           </nav>
         </div>
         <div className="sb-bottom">
-          {links.length > 0 && (
+          {linkGroups.length > 0 && (
             <div className="side-links">
-              {links.map((l) => (
-                <a key={l.url} href={l.url} {...externalProps(l.url)}>
-                  {l.label} ↗
-                </a>
-              ))}
+              <LinkGroups groups={linkGroups} />
             </div>
           )}
-          <ThemeToggle variant="pill" labels={themeLabels} />
         </div>
       </div>
 
@@ -147,7 +129,6 @@ export function Sidebar({ monogram, nav, links, labels }: Props) {
             ))}
           </nav>
         </div>
-        <ThemeToggle variant="round" labels={themeLabels} />
       </div>
     </aside>
   );

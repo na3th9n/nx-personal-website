@@ -3,3 +3,8 @@ declare module "*.yaml" {
   const text: string;
   export default text;
 }
+
+declare module "*.md" {
+  const source: string;
+  export default source;
+}

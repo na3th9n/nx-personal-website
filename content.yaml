@@ -18,30 +18,39 @@
 # ------------------------------------------------------------
 site:
   name: Nathan Xie # big header on About, browser tab title
-  subtitle: Software engineer · Toronto # small line under your name
+  subtitle: Software engineer · Toronto, Ontario, Canada # small line under your name
   description: Software engineer in Toronto. # shown in Google results and link previews
 
 # ------------------------------------------------------------
 #  SIDEBAR
-#  Links at the bottom of the sidebar. Remove a line to hide it.
+#  Links at the bottom of the sidebar, grouped under headings.
+#  Remove a link's two lines to hide it.
 #  Your résumé is the PDF in the "public" folder; the Résumé link
 #  below must match its file name.
 # ------------------------------------------------------------
 sidebar:
   monogram: NX
-  links:
-    - label: GitHub
-      url: https://github.com/na3th9n
-    - label: LinkedIn
-      url: https://www.linkedin.com/in/nathanxie/
-    - label: Instagram
-      url: https://www.instagram.com/yungnate02/
-    - label: TikTok
-      url: https://www.tiktok.com/@yungnate02
-    - label: YouTube
-      url: https://www.youtube.com/@yungnate02
-    - label: Résumé
-      url: /nathan_xie_resume.pdf
+  # Your Goodreads profile. Adds "Books" under Writing; leave empty to hide it.
+  goodreads: https://www.goodreads.com/user/show/207466748-nathan-xie
+  link_groups:
+    - heading: Work
+      links:
+        - label: LinkedIn
+          url: https://www.linkedin.com/in/nathanxie/
+        - label: GitHub
+          url: https://github.com/na3th9n
+        - label: Résumé
+          url: /nathan_xie_resume.pdf
+    - heading: Socials
+      links:
+        - label: Substack
+          url: https://substack.com/@nathanxie
+        - label: YouTube
+          url: https://www.youtube.com/@yungnate02
+        - label: Instagram
+          url: https://www.instagram.com/yungnate02/
+        - label: TikTok
+          url: https://www.tiktok.com/@yungnate02
 
 # ------------------------------------------------------------
 #  ABOUT PAGE — INTRO BULLETS
@@ -49,10 +58,10 @@ sidebar:
 #  The email bullet is added automatically at the end (see below).
 # ------------------------------------------------------------
 intro:
-  - I graduated from the University of Waterloo and studied Mechatronics Engineering
+  - I graduated from the [University of Waterloo](https://uwaterloo.ca) and studied Mechatronics Engineering, Computing Option
   - I specialize in fullstack development. I am also self-learning systems engineering to better understand computers
-  - Currently training for an Ironman and bodybuilding (all documentation of my journey is on Instagram, TikTok, and YouTube)
-  - "I like the idea of books. Currently reading: Republic by Plato"
+  - Currently training for an Ironman and bodybuilding
+  - "I like the idea of books. Currently reading: Thus Spake Zarathustra by Friedrich Nietzsche"
   - "All my public notes are located [here](https://nathan-xie-quartz.vercel.app/)"
 
 # The last bullet always reads:  My email is <email>. <email_note>
@@ -190,6 +199,26 @@ projects:
     source: https://github.com/na3th9n/workout-tracker
 
 # ------------------------------------------------------------
+#  WRITING PAGE (newest first)
+#  Substack is the original; this is a copy of each post.
+#  Easiest way to add one: give Claude Code the Substack link.
+#  By hand: add a block here like this one (without the "#"),
+#  and put the article text in  writing/<last part of link>.md
+#
+#  - date: 2026-01-31
+#    title: My post title
+#    description: One or two sentences about it.
+#    substack: https://name.substack.com/p/my-post-title
+# ------------------------------------------------------------
+substack_profile: https://substack.com/@nathanxie # link above the articles; remove to hide
+
+writing:
+  - date: 2026-12-13
+    title: JUST WRITE THAT ARTICLE
+    description: My first article
+    substack: https://nathanxie.substack.com/p/just-write-that-article
+
+# ------------------------------------------------------------
 #  PILL COLOURS (the stack pills on the Experience and Projects pages)
 #  Which pastel colour each language / framework gets.
 #  Colours: blue, sky, indigo, purple, pink, red, orange,
@@ -241,13 +270,17 @@ labels:
   nav_about: About
   nav_experience: Experience
   nav_projects: Projects
+  nav_writing: Writing
+  nav_books: Books
   experience_heading: Experience
   projects_heading: Projects
+  writing_heading: Writing
   email_prefix: My email is
   live_link: Live
   source_link: Source
-  theme_dark: Dark
-  theme_light: Light
+  substack_link: Read on Substack
+  substack_profile_link: My Substack
+  reading_time: "{n} min read" # {n} is estimated from the article's length
   not_found_title: Not found
   not_found_link: Back to About
   # Read aloud by screen readers (not shown on screen):
@@ -255,53 +288,7 @@ labels:
   main_nav: Main
   collapse_sidebar: Collapse sidebar
   expand_sidebar: Expand sidebar
-  switch_to_dark: Switch to dark mode
-  switch_to_light: Switch to light mode
   photos: Photos
   previous_photo: Previous photo
   next_photo: Next photo
   photo_position: Photo {n} of {total} # {n} and {total} are filled in for you
-
-# ------------------------------------------------------------
-#  CURSOR TRAIL
-#  Colourful pixels that follow the mouse on desktop,
-#  and burst out wherever you click.
-#  Set enabled to false to turn it off.
-#  Colours: any hex codes; one list for each theme.
-# ------------------------------------------------------------
-cursor_trail:
-  enabled: true
-  pixel_size: 12 # size of each square, in pixels
-  fade_ms: 600 # how long each square takes to fade
-  spacing: 3 # drop a pixel every N squares the mouse crosses (higher = fewer pixels)
-  max_pixels: 16 # most trail pixels on screen at once
-  click_explosion: true # burst of pixels wherever you click
-  explosion_pixels: 18 # how many pixels per burst
-  colors_light:
-    ["#1A7F37", "#0969DA", "#8250DF", "#BF3989", "#BC4C00", "#9A6700"]
-  colors_dark:
-    ["#3FB950", "#58A6FF", "#BC8CFF", "#F778BA", "#F0883E", "#E3B341"]
-
-# ------------------------------------------------------------
-#  NAME ANIMATION (the big "Nathan Xie" on the About page)
-#  Your name is typed out with a terminal cursor, deleted,
-#  and retyped in the next font in this list, in a loop.
-#  "font" must be the exact name of a Google Font (fonts.google.com).
-#  The first one is what shows if animation is turned off.
-#  Every font is scaled so its letters are as tall as the first
-#  one's, so your name stays the same size in every style.
-#  "size" sets that size.
-# ------------------------------------------------------------
-name_fonts:
-  enabled: true
-  hold_seconds: 1.8 # how long the full name stays before deleting
-  type_ms: 80 # time per letter when typing
-  delete_ms: 50 # time per letter when deleting
-  cursor: block # block (█) or bar (|)
-  size: 76 # the name's size in pixels on a wide screen
-  fonts:
-    - { font: Newsreader, weight: 300, italic: false, tracking: -0.02 }
-    - { font: Instrument Serif, weight: 400, italic: true, tracking: -0.01 }
-    - { font: Space Mono, weight: 700, italic: false, tracking: -0.04 }
-    - { font: Bricolage Grotesque, weight: 800, italic: false, tracking: -0.04 }
-    - { font: Silkscreen, weight: 400, italic: false, tracking: 0 }

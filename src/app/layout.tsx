@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { CursorTrail } from "@/components/CursorTrail";
 import { Sidebar } from "@/components/Sidebar";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { content, nameFontsHref } from "@/lib/content";
-import { externalProps } from "@/lib/inline";
+import { content } from "@/lib/content";
+import { LinkGroups } from "@/components/LinkGroups";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -23,7 +21,6 @@ const inter = Inter({
 });
 
 const { site, labels, sidebar } = content;
-const hasNameFonts = content.name_fonts.enabled && nameFontsHref() !== null;
 
 export const metadata: Metadata = {
   title: { default: site.name, template: `%s · ${site.name}` },
@@ -38,10 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAF8" },
-    { media: "(prefers-color-scheme: dark)", color: "#121211" },
-  ],
+  themeColor: "#F3EAD8",
 };
 
 // Runs before first paint so a returning visitor's collapsed sidebar never jumps.
@@ -56,15 +50,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: sidebarScript }} />
-        {hasNameFonts && (
-          <>
-            <link rel="preconnect" href="https://fonts.googleapis.com" />
-            <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-          </>
-        )}
       </head>
       <body>
-        <ThemeProvider>
           <a href="#content" className="skip-link">
             {labels.skip_to_content}
           </a>
@@ -75,33 +62,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 { href: "/", label: labels.nav_about },
                 { href: "/projects", label: labels.nav_projects },
                 { href: "/experience", label: labels.nav_experience },
+                { href: "/writing", label: labels.nav_writing },
+                ...(sidebar.goodreads
+                  ? [{ href: sidebar.goodreads, label: labels.nav_books }]
+                  : []),
               ]}
-              links={sidebar.links}
+              linkGroups={sidebar.link_groups}
               labels={{
                 mainNav: labels.main_nav,
                 collapse: labels.collapse_sidebar,
                 expand: labels.expand_sidebar,
-                dark: labels.theme_dark,
-                light: labels.theme_light,
-                toDark: labels.switch_to_dark,
-                toLight: labels.switch_to_light,
               }}
             />
             <main id="content" className="main" tabIndex={-1}>
               {children}
-              {sidebar.links.length > 0 && (
+              {sidebar.link_groups.length > 0 && (
                 <footer className="mobile-footer">
-                  {sidebar.links.map((l) => (
-                    <a key={l.url} href={l.url} {...externalProps(l.url)}>
-                      {l.label} ↗
-                    </a>
-                  ))}
+                  <LinkGroups groups={sidebar.link_groups} />
                 </footer>
               )}
             </main>
           </div>
-          <CursorTrail config={content.cursor_trail} />
-        </ThemeProvider>
         <Analytics />
       </body>
     </html>

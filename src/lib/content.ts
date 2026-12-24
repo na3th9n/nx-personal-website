@@ -91,6 +91,17 @@ function load(): Content {
     );
   }
 
+  const seen = new Set<string>();
+  const problems = content.writing.flatMap(({ slug }, i) => {
+    const where = `${FILE} → writing[${i}].substack`;
+    if (seen.has(slug)) return [`${where}: "${slug}" is listed twice`];
+    seen.add(slug);
+    return fs.existsSync(path.join(ROOT, "writing", `${slug}.md`))
+      ? []
+      : [`${where}: the article text is missing, expected the file writing/${slug}.md`];
+  });
+  if (problems.length) fail(problems);
+
   return content;
 }
 
@@ -112,29 +123,4 @@ const pillColorMap = new Map(
 /** Pastel colour name for a stack pill (case-insensitive), if one is set. */
 export function pillColor(tech: string): string | undefined {
   return pillColorMap.get(tech.trim().toLowerCase());
-}
-
-/** Fonts the site already self-hosts through next/font. */
-export const SITE_FONTS: Record<string, string> = {
-  Newsreader: "var(--font-newsreader)",
-  Inter: "var(--font-inter)",
-};
-
-/**
- * One Google Fonts stylesheet for the name-cycle fonts, subset with `text=`
- * to only the letters in the name so each file is a few KB.
- */
-export function nameFontsHref(): string | null {
-  const families = content.name_fonts.fonts
-    .filter((f) => !(f.font in SITE_FONTS))
-    .map((f) => {
-      const fam = f.font.trim().replace(/ /g, "+");
-      if (f.italic && f.weight !== 400) return `family=${fam}:ital,wght@1,${f.weight}`;
-      if (f.italic) return `family=${fam}:ital@1`;
-      if (f.weight !== 400) return `family=${fam}:wght@${f.weight}`;
-      return `family=${fam}`;
-    });
-  if (!families.length) return null;
-  const letters = [...new Set(content.site.name)].join("");
-  return `https://fonts.googleapis.com/css2?${[...new Set(families)].join("&")}&text=${encodeURIComponent(letters)}&display=swap`;
 }

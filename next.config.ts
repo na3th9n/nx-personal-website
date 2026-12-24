@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
       "*.yaml": {
         type: "raw",
       },
+      // Article text in writing/, imported the same way.
+      "*.md": {
+        type: "raw",
+      },
     },
   },
 };

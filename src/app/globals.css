@@ -1,15 +1,14 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 /* ---------- tokens ---------- */
 :root {
-  --bg: #fafaf8;
-  --ink: #141414;
-  --body: #2e2e2c;
-  --muted: #6e6e69;
-  --rule: #dddcd7;
-  --frame: #efeeea;
+  /* warm paper */
+  --bg: #f3ead8;
+  --ink: #29241d;
+  --body: #443d33;
+  --muted: #6b6255;
+  --rule: #dacdb4;
+  --frame: #e8ddc5;
 
   --serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -17,16 +16,6 @@
   --sidebar-w: 240px;
   --rail-w: 64px;
   color-scheme: light;
-}
-
-.dark {
-  --bg: #121211;
-  --ink: #edece8;
-  --body: #c9c8c3;
-  --muted: #8c8b86;
-  --rule: #2e2d2b;
-  --frame: #1c1c1a;
-  color-scheme: dark;
 }
 
 @theme inline {
@@ -52,9 +41,6 @@ body {
   font-family: var(--serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
 }
 
 a {
@@ -118,20 +104,17 @@ button {
   height: 100dvh;
   border-right: 1px solid var(--rule);
   overflow: hidden;
-  transition:
-    flex-basis 250ms ease,
-    width 250ms ease;
 }
 html[data-sidebar="collapsed"] .sidebar {
   flex-basis: var(--rail-w);
   width: var(--rail-w);
 }
 
-/* Fixed-width panes so text is clipped, never squashed, while width animates */
 .sb-expanded {
   width: var(--sidebar-w);
   height: 100%;
   padding: 48px 28px 40px 48px;
+  overflow-y: auto; /* short windows: scroll rather than cut the links off */
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -150,16 +133,6 @@ html[data-sidebar="collapsed"] .sb-expanded,
 html:not([data-sidebar="collapsed"]) .sb-rail {
   display: none;
 }
-html.sb-anim .sb-expanded,
-html.sb-anim .sb-rail {
-  animation: sb-fade 220ms ease both;
-}
-@keyframes sb-fade {
-  from {
-    opacity: 0;
-  }
-}
-
 .sb-top {
   display: flex;
   flex-direction: column;
@@ -209,8 +182,8 @@ html.sb-anim .sb-rail {
   color: var(--muted);
   text-decoration: none;
 }
-.nav a[aria-current="page"],
-.rail-nav a[aria-current="page"] {
+.nav a[aria-current],
+.rail-nav a[aria-current] {
   color: var(--ink);
 }
 .nav a:hover,
@@ -229,8 +202,21 @@ html.sb-anim .sb-rail {
 .side-links {
   display: flex;
   flex-direction: column;
+  gap: 14px;
+}
+.link-group {
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
   gap: 6px;
+}
+.link-heading {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
 }
 .side-links a {
   color: var(--muted);
@@ -239,43 +225,6 @@ html.sb-anim .sb-rail {
 .side-links a:hover {
   opacity: 1;
   color: var(--ink);
-}
-
-.theme-pill,
-.theme-round {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 36px;
-  background: transparent;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  font-family: var(--sans);
-  font-size: 12px;
-}
-.theme-pill {
-  gap: 8px;
-  width: fit-content;
-  padding: 0 12px 0 10px;
-}
-.theme-round {
-  width: 40px;
-  height: 40px;
-  min-height: 40px;
-}
-.theme-pill:hover,
-.theme-round:hover {
-  border-color: var(--muted);
-}
-/* Theme-dependent bits switch purely in CSS: no hydration mismatch, no flash */
-.when-dark {
-  display: none;
-}
-.dark .when-light {
-  display: none;
-}
-.dark .when-dark {
-  display: inline-flex;
 }
 
 .rail-top {
@@ -325,9 +274,6 @@ html.sb-anim .sb-rail {
   gap: 4px 24px;
   padding: 14px 0;
   border-top: 1px solid var(--rule);
-}
-.row:last-child {
-  border-bottom: 1px solid var(--rule);
 }
 .row-when {
   flex: 0 0 var(--when-w, 116px);
@@ -394,14 +340,6 @@ html.sb-anim .sb-rail {
   border-color: color-mix(in srgb, var(--pill-ink) 18%, var(--pill));
   color: var(--pill-ink);
 }
-/* Dark mode: a deep tint of the hue, with a light version of it as text */
-/* dark mode keeps the same pastels, a touch dimmer so they don't glare */
-.dark .pill[class*="pill-"] {
-  background: color-mix(in srgb, var(--pill) 88%, var(--bg));
-  border-color: color-mix(in srgb, var(--pill) 88%, var(--bg));
-  color: var(--pill-ink);
-}
-
 /* ---------- about ---------- */
 .about-wrap {
   max-width: 880px;
@@ -419,51 +357,24 @@ html.sb-anim .sb-rail {
   grid-template-columns: minmax(0, 1fr);
 }
 .hero-head {
-  grid-column: 1;
+  grid-column: 1 / -1;
   grid-row: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
   container: hero / inline-size;
-}
-/* Fixed-height box: typing, deleting and font swaps never move anything below */
-.name-box {
-  height: min(84px, 14.24cqi);
-  display: flex;
-  align-items: flex-end;
 }
 .name {
   margin: 0;
   white-space: nowrap;
-  line-height: 1;
+  font-size: min(76px, 12.9cqi);
   font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
-.caret {
-  display: inline-block;
-  width: 0.28em;
-  height: 0.78em;
-  margin-left: 0.08em;
-  vertical-align: -0.02em;
-  background: currentColor;
-  animation: blink 1.06s steps(1, end) infinite;
-}
-.caret.bar {
-  width: 0.06em;
-}
-@keyframes blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
 .subtitle {
-  margin: 0;
+  margin: -10px 0 0; /* tucked under the name */
   font-family: var(--sans);
   font-size: 13.5px;
   color: var(--muted);
@@ -539,6 +450,12 @@ html.sb-anim .sb-rail {
 .frame:focus-within .slide-ctrls {
   opacity: 1;
 }
+/* touch screens can't hover, so the arrows stay visible */
+@media (hover: none) {
+  .slide-ctrls {
+    opacity: 1;
+  }
+}
 .slide-btn {
   width: 44px;
   height: 44px;
@@ -579,19 +496,23 @@ html.sb-anim .sb-rail {
   font-variant-numeric: tabular-nums;
 }
 
-/* Stack the photo above the text when the content column gets narrow */
+/* Narrow column (phones and small windows): name, then photo, then text */
 @container about (max-width: 679px) {
-  .about {
+  .about,
+  .about.no-photos {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 32px;
   }
   .hero-head,
-  .intro {
-    grid-row: auto;
-  }
+  .intro,
   .photos {
     grid-column: 1;
     grid-row: auto;
+  }
+  .hero-head {
+    order: -2;
+  }
+  .photos {
     order: -1;
     width: 100%;
     max-width: 300px;
@@ -632,7 +553,8 @@ html.sb-anim .sb-rail {
 .page .row-title {
   font-size: 18px;
 }
-.projects .row {
+.projects .row,
+.writing-page .row {
   --when-w: 64px;
 }
 /* Same space after the dates as Projects leaves after the year */
@@ -642,7 +564,24 @@ html.sb-anim .sb-rail {
 .experience-page .row-title {
   font-size: 19px;
 }
-.projects .row-title {
+.writing-page .row {
+  display: grid;
+  grid-template-columns: var(--when-w) minmax(0, 1fr) auto;
+}
+.row-aside {
+  padding-top: 4px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.writing-page .row-title a {
+  text-decoration: none;
+}
+.writing-page .row-title a:hover {
+  text-decoration: underline;
+}
+.projects .row-title,
+.writing-page .row-title {
   font-size: 19px;
 }
 .proj-meta {
@@ -665,6 +604,153 @@ html.sb-anim .sb-rail {
   color: var(--muted);
 }
 
+/* link between a page title and its rows */
+.page-link {
+  margin: -16px 0 -16px;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+/* ---------- article ---------- */
+.article {
+  gap: 32px;
+}
+.article-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.article-title {
+  margin: 0;
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.article-desc {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.article-meta a {
+  color: var(--ink);
+}
+.prose {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--body);
+  overflow-wrap: break-word;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+.prose :is(p, ul, ol, blockquote, pre, figure, table) {
+  margin: 0 0 1.1em;
+}
+.prose :is(h2, h3, h4, h5, h6) {
+  margin: 1.8em 0 0.6em;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.prose h2 {
+  font-size: 26px;
+}
+.prose h3 {
+  font-size: 21px;
+}
+.prose a,
+.prose strong {
+  color: var(--ink);
+}
+.prose ul {
+  padding-left: 22px;
+  list-style: disc;
+}
+.prose ol {
+  padding-left: 22px;
+  list-style: decimal;
+}
+.prose li {
+  margin: 0.3em 0;
+}
+.prose li > :is(p, ul, ol) {
+  margin: 0.3em 0;
+}
+.prose blockquote {
+  padding-left: 18px;
+  border-left: 2px solid var(--rule);
+  font-style: italic;
+}
+.prose hr {
+  margin: 2.2em 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+.prose :is(code, pre) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82em;
+  background: var(--frame);
+}
+.prose code {
+  padding: 1px 4px;
+}
+.prose pre {
+  padding: 14px 16px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+.prose pre code {
+  padding: 0;
+  font-size: 1em;
+}
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.prose figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+.prose :is(th, td) {
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  text-align: left;
+}
+.prose .footnotes {
+  margin-top: 2.5em;
+  padding-top: 1em;
+  border-top: 1px solid var(--rule);
+  font-size: 0.85em;
+}
+.article-foot {
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
 /* ---------- not found ---------- */
 .not-found {
   display: flex;
@@ -675,16 +761,6 @@ html.sb-anim .sb-rail {
 .not-found a {
   font-family: var(--sans);
   font-size: 14px;
-}
-
-/* ---------- fx ---------- */
-.fx {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 50;
 }
 
 /* ---------- tablet ---------- */
@@ -707,7 +783,6 @@ html.sb-anim .sb-rail {
     height: auto;
     border-right: 0;
     border-bottom: 1px solid var(--rule);
-    transition: none;
   }
   html[data-sidebar="collapsed"] .sb-expanded {
     display: flex;
@@ -715,9 +790,6 @@ html.sb-anim .sb-rail {
   .sb-rail,
   html[data-sidebar="collapsed"] .sb-rail {
     display: none;
-  }
-  html.sb-anim .sb-expanded {
-    animation: none;
   }
   .sb-expanded {
     width: auto;
@@ -737,10 +809,11 @@ html.sb-anim .sb-rail {
   }
   .nav {
     flex-direction: row;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 2px 12px;
   }
   .nav a {
-    font-size: 21px;
+    font-size: 17px;
   }
   .sb-bottom {
     position: absolute;
@@ -749,12 +822,25 @@ html.sb-anim .sb-rail {
   }
   .main {
     padding: 28px 20px 44px;
+    display: flex;
+    flex-direction: column;
+    /* above the footer line: the same space as under the menu. A gap skips the
+       pages Next keeps hidden after you navigate; a sibling selector doesn't. */
+    gap: 28px;
+  }
+  /* NX, menu, content and footer links share one centred column */
+  .main > *,
+  .sb-head,
+  .nav {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
   }
   .mobile-footer {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 20px;
-    margin-top: 64px;
+    gap: 16px 56px;
+    margin-top: auto;
     padding-top: 20px;
     border-top: 1px solid var(--rule);
     font-family: var(--sans);
@@ -763,6 +849,16 @@ html.sb-anim .sb-rail {
   .mobile-footer a {
     color: var(--muted);
     text-decoration: none;
+  }
+  /* year and reading time on one line, the article under them */
+  .writing-page .row {
+    grid-template-columns: 1fr auto;
+  }
+  .writing-page .row-what {
+    grid-area: 2 / 1 / auto / -1;
+  }
+  .writing-page .row-aside {
+    grid-area: 1 / 2;
   }
   .page-title {
     font-size: 40px;
@@ -774,10 +870,8 @@ html.sb-anim .sb-rail {
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
+  .slide,
+  .slide-ctrls {
+    transition: none;
   }
 }

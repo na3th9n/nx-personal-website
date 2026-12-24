@@ -41,16 +41,21 @@ const project = z.object({
   source_label: optionalText,
 });
 
-const hex = z
-  .string()
-  .regex(/^#[0-9a-fA-F]{3,8}$/, "must be a hex colour like #1A7F37");
+// The last part of a Substack post link (/p/<slug>) names the article's page
+// on this site and its text file, writing/<slug>.md.
+const SUBSTACK_POST = /^https:\/\/[^/\s]+(?:\/[^\s?#]*)?\/p\/([a-z0-9-]+)\/?$/i;
 
-const nameFont = z.object({
-  font: text,
-  weight: z.number().int().min(100).max(900).default(400),
-  italic: z.boolean().default(false),
-  tracking: z.number().default(0),
-});
+const article = z
+  .object({
+    date: z.iso.date("must be a date like 2026-12-23"),
+    title: text,
+    description: text,
+    substack: z
+      .string()
+      .trim()
+      .regex(SUBSTACK_POST, "must be a post link like https://name.substack.com/p/my-post (nothing after the post name)"),
+  })
+  .transform((a) => ({ ...a, slug: SUBSTACK_POST.exec(a.substack)?.[1] ?? "" }));
 
 export const PILL_COLORS = [
   "blue",
@@ -71,8 +76,9 @@ export const contentSchema = z.object({
   site: z.object({ name: text, subtitle: text, description: text }),
   sidebar: z.object({
     monogram: text,
-    links: z
-      .array(link)
+    goodreads: url.nullish(),
+    link_groups: z
+      .array(z.object({ heading: text, links: z.array(link).min(1) }))
       .nullish()
       .transform((v) => v ?? []),
   }),
@@ -94,6 +100,11 @@ export const contentSchema = z.object({
     .array(project)
     .nullish()
     .transform((v) => v ?? []),
+  substack_profile: url.nullish(),
+  writing: z
+    .array(article)
+    .nullish()
+    .transform((v) => v ?? []),
   pill_colors: z
     .record(z.string(), z.enum(PILL_COLORS))
     .nullish()
@@ -102,45 +113,27 @@ export const contentSchema = z.object({
     nav_about: text,
     nav_experience: text,
     nav_projects: text,
+    nav_writing: text,
+    nav_books: text,
     experience_heading: text,
     projects_heading: text,
+    writing_heading: text,
     email_prefix: text,
     live_link: text,
     source_link: text,
-    theme_dark: text,
-    theme_light: text,
+    substack_link: text,
+    substack_profile_link: text,
+    reading_time: text,
     not_found_title: text,
     not_found_link: text,
     skip_to_content: text,
     main_nav: text,
     collapse_sidebar: text,
     expand_sidebar: text,
-    switch_to_dark: text,
-    switch_to_light: text,
     photos: text,
     previous_photo: text,
     next_photo: text,
     photo_position: text,
-  }),
-  cursor_trail: z.object({
-    enabled: z.boolean(),
-    pixel_size: z.number().int().min(2).max(64),
-    fade_ms: z.number().int().min(50).max(5000),
-    spacing: z.number().int().min(1).max(20).default(1),
-    max_pixels: z.number().int().min(1).max(200).default(60),
-    click_explosion: z.boolean(),
-    explosion_pixels: z.number().int().min(1).max(100),
-    colors_light: z.array(hex).min(1),
-    colors_dark: z.array(hex).min(1),
-  }),
-  name_fonts: z.object({
-    enabled: z.boolean(),
-    hold_seconds: z.number().min(0),
-    type_ms: z.number().int().min(10),
-    delete_ms: z.number().int().min(10),
-    cursor: z.enum(["block", "bar"]),
-    size: z.number().min(16).max(200),
-    fonts: z.array(nameFont).min(1),
   }),
 });
 
