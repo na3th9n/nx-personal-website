@@ -151,11 +151,11 @@ experience:
 # ------------------------------------------------------------
 projects:
   - year: 2026
-    title: Guitar Live
+    title: Open Guitar Live
     summary: A local guitar coach for beginners, being built to watch your fretting hand through the webcam, listen through the mic and say what to fix. So far it checks the setup and finds the printed markers on the guitar.
     stack: [Python, OpenCV]
     status: in progress
-    source: https://github.com/na3th9n/Claude-guitar-live
+    source: https://github.com/na3th9n/open-guitar-live
 
   - year: 2026
     title: Fathom
