@@ -1,6 +1,6 @@
 # Nathan Xie — personal site
 
-Live: https://nx-personal-website-owhj.vercel.app/
+Live: https://nathanxie.vercel.app/
 
 Four pages (About, Projects, Experience, Writing), one warm paper theme, a collapsible sidebar and
 a photo slideshow. Built with Next.js and deployed on Vercel; every push to
