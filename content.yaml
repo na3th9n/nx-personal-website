@@ -116,7 +116,7 @@ experience:
     stack: [TypeScript, Ruby, React, Redux, Ruby on Rails, GraphQL, amCharts]
 
   - dates: Sep – Dec 2024
-    title: Frontend Developer Intern
+    title: Software Engineer Intern
     company: HVE Healthcare Assessments
     company_url: https://hvehealth.com
     summary: Built a Svelte email component that gathers claim emails into one history per case, and migrated 20+ company automations from Microsoft 365 to Google Workspace.
