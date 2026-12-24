@@ -50,7 +50,7 @@ full text of your articles, which is in [`writing/`](./writing/README.md).
   and delete the old PDF.
 - **Add an article:** give Claude Code the Substack link. To do it by hand, see
   [`docs/ARTICLES.md`](./docs/ARTICLES.md).
-- **Bold and links:** write `**bold**` or `[link text](https://example.com)` in
+- **Bold, italic and links:** write `**bold**`, `*italic*` or `[link text](https://example.com)` in
   any text.
 
 ### If the site doesn't update

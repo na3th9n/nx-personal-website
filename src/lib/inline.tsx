@@ -1,9 +1,9 @@
-// Renders the two formatting patterns allowed in content.yaml text:
-//   **bold**   and   [link text](https://url)
+// Renders the formatting patterns allowed in content.yaml text:
+//   **bold**, *italic* and [link text](https://url)
 // Everything else is plain text; React escapes it, so no HTML gets through.
 import type { ReactNode } from "react";
 
-const TOKEN = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
+const TOKEN = /\*\*(.+?)\*\*|\*([^*\s](?:[^*]*[^*\s])?)\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
 
 /** Off-site links and files like the résumé PDF open in a new tab. */
 export function isExternal(href: string) {
@@ -27,11 +27,13 @@ export function Inline({ text }: { text: string }): ReactNode {
     if (i > last) out.push(text.slice(last, i));
     if (m[1] !== undefined) {
       out.push(<strong key={key++}>{m[1]}</strong>);
+    } else if (m[2] !== undefined) {
+      out.push(<em key={key++}>{m[2]}</em>);
     } else {
-      const href = safeHref(m[3]);
+      const href = safeHref(m[4]);
       out.push(
         <a key={key++} href={href} {...externalProps(href)}>
-          {m[2]}
+          {m[3]}
         </a>,
       );
     }
