@@ -553,7 +553,9 @@ html:not([data-sidebar="collapsed"]) .sb-rail {
 .page .row-title {
   font-size: 18px;
 }
-.projects .row,
+.projects .row {
+  --when-w: 88px; /* wide enough for "2025 – 2026" */
+}
 .writing-page .row {
   --when-w: 64px;
 }
@@ -592,8 +594,10 @@ html:not([data-sidebar="collapsed"]) .sb-rail {
   font-family: var(--sans);
   font-size: 12px;
 }
-.proj-meta .pills {
-  padding: 0;
+/* The description's line height adds space above the links; take it back so the
+   gap looks the same as the one between the links and the pills. */
+.projects .row-desc + .proj-meta {
+  margin-top: -6px;
 }
 .proj-meta a {
   color: var(--ink);

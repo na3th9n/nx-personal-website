@@ -21,10 +21,8 @@ export default function ProjectsPage() {
                   <Inline text={p.summary} />
                 </p>
               )}
-              {(p.stack.length > 0 || p.live || p.source || p.status) && (
+              {(p.live || p.source || p.status) && (
                 <div className="proj-meta">
-                  <Pills items={p.stack} colorOf={pillColor} />
-                  {p.status && <span className="status">{p.status}</span>}
                   {p.live && (
                     <a href={p.live} {...externalProps(p.live)}>
                       {p.live_label ?? labels.live_link} ↗
@@ -35,8 +33,10 @@ export default function ProjectsPage() {
                       {p.source_label ?? labels.source_link} ↗
                     </a>
                   )}
+                  {p.status && <span className="status">{p.status}</span>}
                 </div>
               )}
+              <Pills items={p.stack} colorOf={pillColor} />
             </Row>
           ))}
         </ul>
